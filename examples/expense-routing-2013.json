@@ -1,0 +1,128 @@
+{
+  "kind": "SharePoint Designer 2013 workflow",
+  "name": "expense-routing-2013",
+  "source": "expense-routing-2013.xaml",
+  "summary": {
+    "points": 26,
+    "tier": "Medium",
+    "wave": 3,
+    "convert": 4,
+    "remediate": 3,
+    "redesign": 1,
+    "escalate": 1
+  },
+  "fields": [],
+  "views": [],
+  "connections": [],
+  "warnings": [],
+  "findings": [
+    {
+      "category": "workflow action",
+      "pattern": "Flowchart",
+      "legacy": "Stages (state machine)",
+      "disposition": "redesign",
+      "target": "Separate flows per stage or a Switch on a status column",
+      "guidance": "Stage-based workflows don't map 1:1; model the state as a column and drive it with events.",
+      "location": "(workflow)",
+      "detail": "",
+      "power_fx": null,
+      "points": 5
+    },
+    {
+      "category": "workflow action",
+      "pattern": "WriteToHistory",
+      "legacy": "Log to history list",
+      "disposition": "remediate",
+      "target": "Create item in a log list",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "Message=Expense submitted",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "workflow action",
+      "pattern": "LookupSPListItem",
+      "legacy": "Lookup list item",
+      "disposition": "convert",
+      "target": "Get item / Get items",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "ListId={CostCenters}",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "workflow action",
+      "pattern": "If",
+      "legacy": "Condition (If/Else)",
+      "disposition": "convert",
+      "target": "Condition",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "workflow action",
+      "pattern": "SingleTask",
+      "legacy": "Assign a task",
+      "disposition": "remediate",
+      "target": "Start and wait for an approval",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "AssignedTo=Finance Approvers; TaskTitle=Review expense",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "workflow action",
+      "pattern": "HttpSend",
+      "legacy": "Call HTTP web service",
+      "disposition": "remediate",
+      "target": "HTTP action (premium) or a custom connector",
+      "guidance": "Premium licensing; store endpoints in environment variables and secrets in Key Vault.",
+      "location": "Stage: Submitted",
+      "detail": "Url=https://erp.contoso.local/api/expenses; Method=POST",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "workflow action",
+      "pattern": "UpdateListItem",
+      "legacy": "Update list item",
+      "disposition": "convert",
+      "target": "Update item (SharePoint)",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "ListId={Expenses}",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "workflow action",
+      "pattern": "SendEmail",
+      "legacy": "Send an email",
+      "disposition": "convert",
+      "target": "Send an email (V2)",
+      "guidance": "",
+      "location": "Stage: Submitted",
+      "detail": "Subject=Your expense was processed",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "workflow action",
+      "pattern": "unknown",
+      "legacy": "Unrecognized activity",
+      "disposition": "escalate",
+      "target": "Review manually",
+      "guidance": "Not in the catalog; add a pattern once decided.",
+      "location": "Stage: Submitted",
+      "detail": "RunTimeTransform",
+      "power_fx": null,
+      "points": 8
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+name,kind,source,wave,tier,points,convert,remediate,redesign,escalate,fields,connections
+LeaveRequest,InfoPath form,leave-request.xsn,1,Simple,18,18,0,0,0,8,2
+expense-routing-2013,SharePoint Designer 2013 workflow,expense-routing-2013.xaml,3,Medium,26,4,3,1,1,0,0
+leave-approval-2010,SharePoint Designer 2010 workflow,leave-approval-2010.xoml,3,Medium,30,9,1,2,1,0,0
+PurchaseRequest,InfoPath form,purchase-request.xsn,3,Medium,38,11,3,2,1,6,2
+TravelRequest,InfoPath form,travel-request.xsn,3,Complex,53,20,4,1,2,9,3

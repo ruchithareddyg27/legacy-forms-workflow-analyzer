@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest -q
+      - name: Analyze the sample portfolio
+        run: |
+          mkdir -p /tmp/portfolio && cp samples/forms/*.xsn samples/workflows/* /tmp/portfolio/
+          legacy-analyzer portfolio /tmp/portfolio -o /tmp/reports
+          cat /tmp/reports/portfolio.md >> "$GITHUB_STEP_SUMMARY"

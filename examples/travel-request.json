@@ -1,0 +1,415 @@
+{
+  "kind": "InfoPath form",
+  "name": "TravelRequest",
+  "source": "travel-request.xsn",
+  "summary": {
+    "points": 53,
+    "tier": "Complex",
+    "wave": 3,
+    "convert": 20,
+    "remediate": 4,
+    "redesign": 1,
+    "escalate": 2
+  },
+  "fields": [
+    {
+      "name": "traveler",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "destination",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "departDate",
+      "xsd_type": "date",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "returnDate",
+      "xsd_type": "date",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "costCenter",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "category",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": true,
+      "group": "expense"
+    },
+    {
+      "name": "amount",
+      "xsd_type": "double",
+      "required": false,
+      "repeating": true,
+      "group": "expense"
+    },
+    {
+      "name": "needsVpApproval",
+      "xsd_type": "boolean",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "financeNotes",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    }
+  ],
+  "views": [
+    "Traveler",
+    "Finance review"
+  ],
+  "connections": [
+    "GetPerDiemRates (webServiceAdapter)",
+    "CostCenters (xmlFileAdapter)",
+    "SharePoint Library Submit (davAdapter, submit)"
+  ],
+  "warnings": [],
+  "findings": [
+    {
+      "category": "form feature",
+      "pattern": "multipleViews",
+      "legacy": "Multiple views",
+      "disposition": "convert",
+      "target": "Multiple screens",
+      "guidance": "One screen per view; keep navigation rules.",
+      "location": "",
+      "detail": "Traveler, Finance review",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Traveler / traveler",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Traveler / destination",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "DTPicker",
+      "legacy": "Date picker",
+      "disposition": "convert",
+      "target": "Date picker",
+      "guidance": "Watch time zones: SharePoint stores UTC; set the column's display format explicitly.",
+      "location": "Traveler / departDate",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "DTPicker",
+      "legacy": "Date picker",
+      "disposition": "convert",
+      "target": "Date picker",
+      "guidance": "Watch time zones: SharePoint stores UTC; set the column's display format explicitly.",
+      "location": "Traveler / returnDate",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "dropdown",
+      "legacy": "Drop-down list (static values)",
+      "disposition": "convert",
+      "target": "Dropdown / Combo box on a Choice column",
+      "guidance": "Move static values into a Choice column so the app and the list share one source.",
+      "location": "Traveler / costCenter",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "RepeatingTable",
+      "legacy": "Repeating table",
+      "disposition": "remediate",
+      "target": "Gallery over a child SharePoint list or a collection",
+      "guidance": "Store rows in a child list keyed to the parent item; save with Patch/ForAll after the parent is created.",
+      "location": "Traveler / expense",
+      "detail": "",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Traveler / category",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Traveler / amount",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "ExpressionBox",
+      "legacy": "Calculated value",
+      "disposition": "remediate",
+      "target": "Label with a Power Fx formula",
+      "guidance": "Rewrite the XPath expression in Power Fx; see the translated formula in the report.",
+      "location": "Traveler / CTRL9",
+      "detail": "",
+      "power_fx": "Text: Sum(expenses, amount)",
+      "points": 3
+    },
+    {
+      "category": "control",
+      "pattern": "Button",
+      "legacy": "Button",
+      "disposition": "convert",
+      "target": "Button",
+      "guidance": "Move its rule actions into OnSelect.",
+      "location": "Traveler / LookupRates",
+      "detail": "Get per diem",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "Button",
+      "legacy": "Button",
+      "disposition": "convert",
+      "target": "Button",
+      "guidance": "Move its rule actions into OnSelect.",
+      "location": "Traveler / GoToFinance",
+      "detail": "Send to finance",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "Section",
+      "legacy": "Section",
+      "disposition": "convert",
+      "target": "Container",
+      "guidance": "Use containers to group fields and drive Visible.",
+      "location": "Finance review / financeNotes",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "formatting_disable",
+      "legacy": "Formatting rule: disable control",
+      "disposition": "convert",
+      "target": "DisplayMode property",
+      "guidance": "DisplayMode = If(<condition>, DisplayMode.Disabled, DisplayMode.Edit).",
+      "location": "Finance review / financeNotes",
+      "detail": "my:needsVpApproval = 'true' and my:costCenter = 'CC100'",
+      "power_fx": "DisplayMode: If(needsVpApproval = \"true\" && costCenter = \"CC100\", DisplayMode.Disabled, DisplayMode.Edit)",
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "RichText",
+      "legacy": "Rich text box",
+      "disposition": "convert",
+      "target": "Rich text editor",
+      "guidance": "Store in a SharePoint 'Multiple lines of text' column with enhanced rich text.",
+      "location": "Finance review / financeNotes",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "data connection",
+      "pattern": "webServiceAdapter",
+      "legacy": "Data connection: SOAP web service",
+      "disposition": "escalate",
+      "target": "Custom connector or Power Automate HTTP flow",
+      "guidance": "Decide who owns the service, how it authenticates, and whether premium licensing is approved.",
+      "location": "GetPerDiemRates",
+      "detail": "wsdlUrl=https://finance.contoso.local/rates.asmx?WSDL; serviceUrl=https://finance.contoso.local/rates.asmx; name=GetPerDiemRates",
+      "power_fx": null,
+      "points": 8
+    },
+    {
+      "category": "data connection",
+      "pattern": "xmlFileAdapter",
+      "legacy": "Data connection: XML file",
+      "disposition": "remediate",
+      "target": "SharePoint list or Excel table",
+      "guidance": "Move the reference data into a list.",
+      "location": "CostCenters",
+      "detail": "",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "data connection",
+      "pattern": "davAdapter",
+      "legacy": "Submit to a SharePoint form library (XML)",
+      "disposition": "redesign",
+      "target": "SharePoint list with columns + SubmitForm",
+      "guidance": "Form libraries are InfoPath-only. Promote the XML fields to list columns and migrate the existing data.",
+      "location": "SharePoint Library Submit",
+      "detail": "folderURL=https://contoso.sharepoint.com/sites/finance/TravelRequests; fileName=concat(my:destination, \"-\", now())",
+      "power_fx": null,
+      "points": 5
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "destination - \"Destination is required.\"",
+      "detail": ". = \"\"",
+      "power_fx": "IsBlank(destination)",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "departDate - \"Departure cannot be in the past.\"",
+      "detail": "my:departDate < today()",
+      "power_fx": "departDate < Today()",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "expenses - \"Add at least one estimated expense.\"",
+      "detail": "count(my:expenses/my:expense) = 0",
+      "power_fx": "CountRows(expenses) = 0",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "costCenter - \"Cost center codes start with CC.\"",
+      "detail": "not(starts-with(my:costCenter, 'CC'))",
+      "power_fx": "Not(StartsWith(costCenter, \"CC\"))",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "assignmentAction",
+      "legacy": "Action rule: set a field's value",
+      "disposition": "convert",
+      "target": "UpdateContext / Set / Patch",
+      "guidance": "Prefer setting the control's Default or Update over imperative Set where possible.",
+      "location": "ruleSet_total / Flag high-cost trips",
+      "detail": "my:needsVpApproval = \"true\"",
+      "power_fx": "If(Sum(expenses, amount) > 5000, Set(needsVpApproval, \"true\"))",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "formulaUntranslated",
+      "legacy": "Action rule: set a field's value - expression needs manual rewrite",
+      "disposition": "remediate",
+      "target": "Power Fx (manual)",
+      "guidance": "Rewrite by hand; the original expression is in the report.",
+      "location": "ruleSet_total / Normalize city",
+      "detail": "my:destination = translate(my:destination, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')  (unsupported XPath: my:destination, translate()",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "rule",
+      "pattern": "queryAction",
+      "legacy": "Action rule: query a data connection",
+      "disposition": "convert",
+      "target": "Refresh() / LookUp()",
+      "guidance": "",
+      "location": "LookupRates / Get per diem",
+      "detail": "GetPerDiemRates",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "switchViewAction",
+      "legacy": "Action rule: switch view",
+      "disposition": "convert",
+      "target": "Navigate() to a screen",
+      "guidance": "",
+      "location": "GoToFinance / Send to finance",
+      "detail": "Finance review",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "form feature",
+      "pattern": "managedCode",
+      "legacy": "Code-behind (FormCode.dll)",
+      "disposition": "escalate",
+      "target": "Power Fx, Power Automate, or a plug-in",
+      "guidance": "Read the code: business logic must be re-homed and reviewed. Never migrate it blind.",
+      "location": "",
+      "detail": "travelrequest.dll",
+      "power_fx": null,
+      "points": 8
+    }
+  ]
+}

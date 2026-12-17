@@ -1,0 +1,273 @@
+{
+  "kind": "InfoPath form",
+  "name": "PurchaseRequest",
+  "source": "purchase-request.xsn",
+  "summary": {
+    "points": 38,
+    "tier": "Medium",
+    "wave": 3,
+    "convert": 11,
+    "remediate": 3,
+    "redesign": 2,
+    "escalate": 1
+  },
+  "fields": [
+    {
+      "name": "requesterEmail",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "vendor",
+      "xsd_type": "requiredString",
+      "required": true,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "total",
+      "xsd_type": "double",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "quoteFile",
+      "xsd_type": "base64Binary",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "approverSignature",
+      "xsd_type": "base64Binary",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    },
+    {
+      "name": "approverComments",
+      "xsd_type": "string",
+      "required": false,
+      "repeating": false,
+      "group": ""
+    }
+  ],
+  "views": [
+    "Request",
+    "Print"
+  ],
+  "connections": [
+    "Vendors (adoAdapter)",
+    "Email Submit (emailAdapter, submit)"
+  ],
+  "warnings": [],
+  "findings": [
+    {
+      "category": "form feature",
+      "pattern": "multipleViews",
+      "legacy": "Multiple views",
+      "disposition": "convert",
+      "target": "Multiple screens",
+      "guidance": "One screen per view; keep navigation rules.",
+      "location": "",
+      "detail": "Request, Print",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Request / requesterEmail",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "dropdown_lookup",
+      "legacy": "Drop-down list fed by a data connection",
+      "disposition": "convert",
+      "target": "Combo box with Choices() or a lookup source",
+      "guidance": "Use Choices([@List].Column) or Filter() over the source list; check delegation if the list is large.",
+      "location": "Request / vendor",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Request / total",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "FileAttachment",
+      "legacy": "File attachment",
+      "disposition": "remediate",
+      "target": "Attachments control on a SharePoint list form",
+      "guidance": "The Attachments control only works inside an Edit form bound to a SharePoint list; plan for size limits.",
+      "location": "Request / quoteFile",
+      "detail": "",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "control",
+      "pattern": "Section",
+      "legacy": "Section",
+      "disposition": "convert",
+      "target": "Container",
+      "guidance": "Use containers to group fields and drive Visible.",
+      "location": "Request / CTRL5",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "formatting_hide",
+      "legacy": "Formatting rule: hide control",
+      "disposition": "convert",
+      "target": "Visible property",
+      "guidance": "Hide when the condition is true, so Visible is its negation.",
+      "location": "Request / CTRL5",
+      "detail": "my:total < 10000",
+      "power_fx": "Visible: !(total < 10000)",
+      "points": 1
+    },
+    {
+      "category": "control",
+      "pattern": "InkPicture",
+      "legacy": "Ink / signature picture",
+      "disposition": "redesign",
+      "target": "Pen input saved as an image",
+      "guidance": "Store the pen image in a library; it is not a legal digital signature.",
+      "location": "Request / approverSignature",
+      "detail": "",
+      "power_fx": null,
+      "points": 5
+    },
+    {
+      "category": "control",
+      "pattern": "PlainText",
+      "legacy": "Text box",
+      "disposition": "convert",
+      "target": "Text input",
+      "guidance": "Bind Default to ThisItem.<column>; use Mode = TextMode.MultiLine for multi-line text.",
+      "location": "Request / approverComments",
+      "detail": "",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "form feature",
+      "pattern": "printView",
+      "legacy": "Print view",
+      "disposition": "redesign",
+      "target": "Power Automate to Word/PDF template",
+      "guidance": "Generate the printable document from a template.",
+      "location": "Print",
+      "detail": "",
+      "power_fx": null,
+      "points": 5
+    },
+    {
+      "category": "data connection",
+      "pattern": "adoAdapter",
+      "legacy": "Data connection: database (ADO)",
+      "disposition": "remediate",
+      "target": "SQL Server connector (premium) or Dataverse",
+      "guidance": "Needs premium licensing and a gateway for on-premises SQL; confirm with the platform team.",
+      "location": "Vendors",
+      "detail": "connectionString=Provider=SQLOLEDB.1;Data Source=SQLPROD01;Initial Catalog=Procurement;User ID=ipuser;Password=***; commandText=select VendorId, VendorName from dbo.Vendors where Active = 1",
+      "power_fx": null,
+      "points": 3
+    },
+    {
+      "category": "data connection",
+      "pattern": "emailAdapter",
+      "legacy": "Submit by email",
+      "disposition": "convert",
+      "target": "Power Automate 'Send an email (V2)' or Office365Outlook.SendEmailV2",
+      "guidance": "",
+      "location": "Email Submit",
+      "detail": "to=procurement@contoso.com; subject=concat(\"Purchase request: \", my:vendor)",
+      "power_fx": null,
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "vendor - \"Choose a vendor.\"",
+      "detail": ". = \"\"",
+      "power_fx": "IsBlank(vendor)",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "requesterEmail - \"Enter a valid email.\"",
+      "detail": "not(contains(., \"@\"))",
+      "power_fx": "Not(\"@\" in requesterEmail)",
+      "points": 1
+    },
+    {
+      "category": "rule",
+      "pattern": "validation",
+      "legacy": "Validation rule",
+      "disposition": "convert",
+      "target": "Power Fx validation (form Valid / Notify)",
+      "guidance": "The formula is the error condition: when it is true, block submit and show the message next to the field.",
+      "location": "quoteFile - \"Attach a quote for purchases of $10,000 or more.\"",
+      "detail": "my:total >= 10000 and . = \"\"",
+      "power_fx": "total >= 10000 && IsBlank(quoteFile)",
+      "points": 1
+    },
+    {
+      "category": "form feature",
+      "pattern": "digitalSignature",
+      "legacy": "Digital signatures",
+      "disposition": "escalate",
+      "target": "Approval history or an e-signature service",
+      "guidance": "Legal requirement: agree the replacement with the business owner and records management.",
+      "location": "",
+      "detail": "",
+      "power_fx": null,
+      "points": 8
+    },
+    {
+      "category": "form feature",
+      "pattern": "userRoles",
+      "legacy": "User roles",
+      "disposition": "remediate",
+      "target": "Role checks with User() and SharePoint groups or Dataverse security roles",
+      "guidance": "",
+      "location": "",
+      "detail": "Requester, Approver",
+      "power_fx": null,
+      "points": 3
+    }
+  ]
+}
