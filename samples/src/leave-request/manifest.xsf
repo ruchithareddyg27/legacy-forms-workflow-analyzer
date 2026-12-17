@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE: hand-written to exercise the analyzer. Not exported from a real organization. -->
+<xsf:xDocumentClass name="urn:schemas-microsoft-com:office:infopath:LeaveRequest:-myXSD-2014-03-11T14-05-22"
+    solutionFormatVersion="3.0.0.0" productVersion="15.0.0"
+    xmlns:xsf="http://schemas.microsoft.com/office/infopath/2003/solutionDefinition"
+    xmlns:xsf2="http://schemas.microsoft.com/office/infopath/2006/solutionDefinition/extensions"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2014-03-11T14:05:22"
+    xmlns:xdUser="http://schemas.microsoft.com/office/infopath/2006/xslt/User">
+  <xsf:package>
+    <xsf:files>
+      <xsf:file name="myschema.xsd"/>
+      <xsf:file name="template.xml"/>
+      <xsf:file name="view1.xsl"/>
+    </xsf:files>
+  </xsf:package>
+  <xsf:views default="Request">
+    <xsf:view name="Request" caption="Request">
+      <xsf:mainpane transform="view1.xsl"/>
+    </xsf:view>
+  </xsf:views>
+  <xsf:dataObjects>
+    <xsf:dataObject name="LeaveTypes" schema="LeaveTypes.xsd" initOnLoad="yes">
+      <xsf:query>
+        <xsf:sharepointListAdapter siteUrl="https://contoso.sharepoint.com/sites/hr" sharePointListID="{6F1A0C2E-1111-4A4B-9C9C-0F0E0D0C0B0A}" submitAllowed="no"/>
+      </xsf:query>
+    </xsf:dataObject>
+  </xsf:dataObjects>
+  <xsf:customValidation>
+    <xsf:errorCondition match="/my:myFields/my:employeeName" expressionContext="." expression=". = &quot;&quot;">
+      <xsf:errorMessage type="modeless" shortMessage="Employee name is required."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:endDate" expressionContext="." expression="my:endDate &lt; my:startDate">
+      <xsf:errorMessage type="modeless" shortMessage="End date must be on or after the start date."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:justification" expressionContext="." expression="string-length(.) &gt; 500">
+      <xsf:errorMessage type="modeless" shortMessage="Keep the justification under 500 characters."/>
+    </xsf:errorCondition>
+  </xsf:customValidation>
+  <xsf:ruleSets>
+    <xsf:ruleSet name="ruleSet_1">
+      <xsf:rule caption="Default requester" isEnabled="yes">
+        <xsf:assignmentAction targetField="my:requestedBy" expression="xdUser:get-UserName()"/>
+      </xsf:rule>
+    </xsf:ruleSet>
+    <xsf:ruleSet name="SubmitButton">
+      <xsf:rule caption="Submit and close" isEnabled="yes">
+        <xsf:submitAction adapter="Main submit"/>
+        <xsf:dialogBoxMessageAction>Your leave request was submitted.</xsf:dialogBoxMessageAction>
+        <xsf:closeDocumentAction promptToSaveChanges="no"/>
+      </xsf:rule>
+    </xsf:ruleSet>
+  </xsf:ruleSets>
+  <xsf:domEventHandlers>
+    <xsf:domEventHandler match="/my:myFields" handlerObject="onLoad">
+      <xsf:ruleSetAction ruleSet="ruleSet_1"/>
+    </xsf:domEventHandler>
+  </xsf:domEventHandlers>
+  <xsf:dataAdapters>
+    <xsf:sharepointListAdapterRW name="Main submit" sharePointListID="{B2C3D4E5-2222-4A4B-9C9C-0F0E0D0C0B0A}" siteUrl="https://contoso.sharepoint.com/sites/hr" submitAllowed="yes"/>
+  </xsf:dataAdapters>
+</xsf:xDocumentClass>

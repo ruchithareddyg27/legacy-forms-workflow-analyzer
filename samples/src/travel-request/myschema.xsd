@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE -->
+<xsd:schema targetNamespace="http://schemas.microsoft.com/office/infopath/2003/myXSD/2012-09-04T10:11:40"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2012-09-04T10:11:40"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="myFields">
+    <xsd:complexType><xsd:sequence>
+      <xsd:element ref="my:traveler" minOccurs="0"/>
+      <xsd:element ref="my:destination" minOccurs="0"/>
+      <xsd:element ref="my:departDate" minOccurs="0"/>
+      <xsd:element ref="my:returnDate" minOccurs="0"/>
+      <xsd:element ref="my:costCenter" minOccurs="0"/>
+      <xsd:element ref="my:expenses" minOccurs="0"/>
+      <xsd:element ref="my:needsVpApproval" minOccurs="0"/>
+      <xsd:element ref="my:financeNotes" minOccurs="0"/>
+    </xsd:sequence></xsd:complexType>
+  </xsd:element>
+  <xsd:element name="traveler" type="my:requiredString"/>
+  <xsd:element name="destination" type="my:requiredString"/>
+  <xsd:element name="departDate" nillable="true" type="xsd:date"/>
+  <xsd:element name="returnDate" nillable="true" type="xsd:date"/>
+  <xsd:element name="costCenter" type="xsd:string"/>
+  <xsd:element name="expenses">
+    <xsd:complexType><xsd:sequence>
+      <xsd:element ref="my:expense" minOccurs="0" maxOccurs="unbounded"/>
+    </xsd:sequence></xsd:complexType>
+  </xsd:element>
+  <xsd:element name="expense">
+    <xsd:complexType><xsd:sequence>
+      <xsd:element ref="my:category" minOccurs="0"/>
+      <xsd:element ref="my:amount" minOccurs="0"/>
+    </xsd:sequence></xsd:complexType>
+  </xsd:element>
+  <xsd:element name="category" type="xsd:string"/>
+  <xsd:element name="amount" nillable="true" type="xsd:double"/>
+  <xsd:element name="needsVpApproval" nillable="true" type="xsd:boolean"/>
+  <xsd:element name="financeNotes" type="xsd:string"/>
+  <xsd:simpleType name="requiredString">
+    <xsd:restriction base="xsd:string"><xsd:minLength value="1"/></xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

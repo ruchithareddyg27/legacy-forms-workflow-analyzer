@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE -->
+<xsd:schema targetNamespace="http://schemas.microsoft.com/office/infopath/2003/myXSD/2011-01-20T08:30:00"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2011-01-20T08:30:00"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="myFields">
+    <xsd:complexType><xsd:sequence>
+      <xsd:element ref="my:requesterEmail" minOccurs="0"/>
+      <xsd:element ref="my:vendor" minOccurs="0"/>
+      <xsd:element ref="my:total" minOccurs="0"/>
+      <xsd:element ref="my:quoteFile" minOccurs="0"/>
+      <xsd:element ref="my:approverSignature" minOccurs="0"/>
+      <xsd:element ref="my:approverComments" minOccurs="0"/>
+    </xsd:sequence></xsd:complexType>
+  </xsd:element>
+  <xsd:element name="requesterEmail" type="my:requiredString"/>
+  <xsd:element name="vendor" type="my:requiredString"/>
+  <xsd:element name="total" nillable="true" type="xsd:double"/>
+  <xsd:element name="quoteFile" nillable="true" type="xsd:base64Binary"/>
+  <xsd:element name="approverSignature" nillable="true" type="xsd:base64Binary"/>
+  <xsd:element name="approverComments" type="xsd:string"/>
+  <xsd:simpleType name="requiredString">
+    <xsd:restriction base="xsd:string"><xsd:minLength value="1"/></xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE -->
+<xsd:schema targetNamespace="http://schemas.microsoft.com/office/infopath/2003/myXSD/2014-03-11T14:05:22"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2014-03-11T14:05:22"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:element name="myFields">
+    <xsd:complexType>
+      <xsd:sequence>
+        <xsd:element ref="my:employeeName" minOccurs="0"/>
+        <xsd:element ref="my:requestedBy" minOccurs="0"/>
+        <xsd:element ref="my:manager" minOccurs="0"/>
+        <xsd:element ref="my:leaveType" minOccurs="0"/>
+        <xsd:element ref="my:startDate" minOccurs="0"/>
+        <xsd:element ref="my:endDate" minOccurs="0"/>
+        <xsd:element ref="my:halfDay" minOccurs="0"/>
+        <xsd:element ref="my:justification" minOccurs="0"/>
+      </xsd:sequence>
+    </xsd:complexType>
+  </xsd:element>
+  <xsd:element name="employeeName" type="my:requiredString"/>
+  <xsd:element name="requestedBy" type="xsd:string"/>
+  <xsd:element name="manager" type="xsd:string"/>
+  <xsd:element name="leaveType" type="my:requiredString"/>
+  <xsd:element name="startDate" nillable="true" type="xsd:date"/>
+  <xsd:element name="endDate" nillable="true" type="xsd:date"/>
+  <xsd:element name="halfDay" type="xsd:boolean"/>
+  <xsd:element name="justification" type="xsd:string"/>
+  <xsd:simpleType name="requiredString">
+    <xsd:restriction base="xsd:string"><xsd:minLength value="1"/></xsd:restriction>
+  </xsd:simpleType>
+</xsd:schema>

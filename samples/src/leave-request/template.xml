@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-infoPathSolution solutionVersion="1.0.0.12" productVersion="15.0.0" PIVersion="1.0.0.0" href="manifest.xsf"?>
+<?mso-application progid="InfoPath.Document"?>
+<my:myFields xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2014-03-11T14:05:22" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <my:employeeName></my:employeeName><my:requestedBy></my:requestedBy><my:manager></my:manager><my:leaveType></my:leaveType>
+  <my:startDate xsi:nil="true"></my:startDate><my:endDate xsi:nil="true"></my:endDate><my:halfDay>false</my:halfDay><my:justification></my:justification>
+</my:myFields>

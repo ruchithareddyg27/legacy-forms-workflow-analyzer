@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE: hand-written to exercise the analyzer. Not exported from a real organization. -->
+<xsf:xDocumentClass name="urn:schemas-microsoft-com:office:infopath:TravelRequest:-myXSD-2012-09-04T10-11-40"
+    solutionFormatVersion="3.0.0.0" productVersion="14.0.0"
+    xmlns:xsf="http://schemas.microsoft.com/office/infopath/2003/solutionDefinition"
+    xmlns:xsf2="http://schemas.microsoft.com/office/infopath/2006/solutionDefinition/extensions"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2012-09-04T10:11:40">
+  <xsf:package>
+    <xsf:files>
+      <xsf:file name="myschema.xsd"/><xsf:file name="template.xml"/>
+      <xsf:file name="view1.xsl"/><xsf:file name="view2.xsl"/><xsf:file name="TravelRequest.dll"/>
+    </xsf:files>
+  </xsf:package>
+  <xsf:views default="Traveler">
+    <xsf:view name="Traveler" caption="Traveler"><xsf:mainpane transform="view1.xsl"/></xsf:view>
+    <xsf:view name="Finance review" caption="Finance review"><xsf:mainpane transform="view2.xsl"/></xsf:view>
+  </xsf:views>
+  <xsf:dataObjects>
+    <xsf:dataObject name="GetPerDiemRates" schema="GetPerDiemRates.xsd" initOnLoad="no">
+      <xsf:query>
+        <xsf:webServiceAdapter wsdlUrl="https://finance.contoso.local/rates.asmx?WSDL" queryAllowed="yes">
+          <xsf:operation name="GetPerDiemRates" soapAction="http://contoso.local/GetPerDiemRates" serviceUrl="https://finance.contoso.local/rates.asmx"/>
+        </xsf:webServiceAdapter>
+      </xsf:query>
+    </xsf:dataObject>
+    <xsf:dataObject name="CostCenters" schema="CostCenters.xsd" initOnLoad="yes">
+      <xsf:query><xsf:xmlFileAdapter fileUrl="CostCenters.xml"/></xsf:query>
+    </xsf:dataObject>
+  </xsf:dataObjects>
+  <xsf:customValidation>
+    <xsf:errorCondition match="/my:myFields/my:destination" expressionContext="." expression=". = &quot;&quot;">
+      <xsf:errorMessage type="modeless" shortMessage="Destination is required."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:departDate" expressionContext="." expression="my:departDate &lt; today()">
+      <xsf:errorMessage type="modeless" shortMessage="Departure cannot be in the past."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:expenses" expressionContext="." expression="count(my:expenses/my:expense) = 0">
+      <xsf:errorMessage type="modeless" shortMessage="Add at least one estimated expense."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:costCenter" expressionContext="." expression="not(starts-with(my:costCenter, 'CC'))">
+      <xsf:errorMessage type="modeless" shortMessage="Cost center codes start with CC."/>
+    </xsf:errorCondition>
+  </xsf:customValidation>
+  <xsf:ruleSets>
+    <xsf:ruleSet name="ruleSet_total">
+      <xsf:rule caption="Flag high-cost trips" condition="sum(my:expenses/my:expense/my:amount) &gt; 5000" isEnabled="yes">
+        <xsf:assignmentAction targetField="my:needsVpApproval" expression="&quot;true&quot;"/>
+      </xsf:rule>
+      <xsf:rule caption="Normalize city" isEnabled="yes">
+        <xsf:assignmentAction targetField="my:destination" expression="translate(my:destination, 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')"/>
+      </xsf:rule>
+    </xsf:ruleSet>
+    <xsf:ruleSet name="LookupRates">
+      <xsf:rule caption="Get per diem" isEnabled="yes">
+        <xsf:queryAction adapter="GetPerDiemRates"/>
+      </xsf:rule>
+    </xsf:ruleSet>
+    <xsf:ruleSet name="GoToFinance">
+      <xsf:rule caption="Send to finance" isEnabled="yes">
+        <xsf:switchViewAction view="Finance review"/>
+      </xsf:rule>
+    </xsf:ruleSet>
+  </xsf:ruleSets>
+  <xsf:dataAdapters>
+    <xsf:davAdapter name="SharePoint Library Submit" overwriteAllowed="yes">
+      <xsf:folderURL stringValue="https://contoso.sharepoint.com/sites/finance/TravelRequests"/>
+      <xsf:fileName value="concat(my:destination, &quot;-&quot;, now())"/>
+    </xsf:davAdapter>
+  </xsf:dataAdapters>
+  <xsf2:solutionDefinition runtimeCompatibility="client server">
+    <xsf2:managedCode language="CSharp" version="VSTA" enabled="yes"/>
+  </xsf2:solutionDefinition>
+</xsf:xDocumentClass>

@@ -1,0 +1,30 @@
+<!-- SYNTHETIC SAMPLE: simplified SharePoint Designer 2010 list workflow, hand-written for the analyzer. -->
+<ns0:RootWorkflowActivityWithData x:Class="Microsoft.SharePoint.Workflow.ROOT" x:Name="ROOT"
+    xmlns:ns0="clr-namespace:Microsoft.SharePoint.WorkflowActions;Assembly=Microsoft.SharePoint.WorkflowActions, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/workflow">
+  <SequenceActivity x:Name="ID1" Description="Validate request">
+    <IfElseActivity x:Name="ID2">
+      <IfElseBranchActivity x:Name="ID3">
+        <IfElseBranchActivity.Condition><RuleConditionReference ConditionName="__Rule_ID3"/></IfElseBranchActivity.Condition>
+        <ns0:SetFieldActivity x:Name="ID4" FieldName="Status" Value="Rejected - missing dates"/>
+        <ns0:EmailActivity x:Name="ID5" To="[%Current Item:Created By%]" Subject="Leave request needs dates"/>
+        <ns0:StopWorkflowActivity x:Name="ID6"/>
+      </IfElseBranchActivity>
+    </IfElseActivity>
+    <ns0:LogToHistoryListActivity x:Name="ID7" Description="Validated"/>
+  </SequenceActivity>
+  <SequenceActivity x:Name="ID10" Description="Manager approval">
+    <ns0:LookupActivity x:Name="ID11" ListId="{EmployeeDirectory}" FieldName="Manager"/>
+    <ns0:CollectDataTask x:Name="ID12" AssignedTo="[%Variable: manager%]" Title="Approve leave for [%Current Item:Employee%]"/>
+    <ns0:WaitForActivity x:Name="ID13" FieldName="Approval"/>
+    <ns0:UpdateItemActivity x:Name="ID14" ListId="{LeaveRequests}"/>
+  </SequenceActivity>
+  <SequenceActivity x:Name="ID20" Description="Notify payroll">
+    <ns0:ImpersonationSequence x:Name="ID21">
+      <ns0:CreateItemActivity x:Name="ID22" ListId="{PayrollQueue}"/>
+    </ns0:ImpersonationSequence>
+    <ns0:DelayForActivity x:Name="ID23" Duration="1.00:00:00"/>
+    <ns0:EmailActivity x:Name="ID24" To="payroll@contoso.com" Subject="Approved leave"/>
+  </SequenceActivity>
+</ns0:RootWorkflowActivityWithData>

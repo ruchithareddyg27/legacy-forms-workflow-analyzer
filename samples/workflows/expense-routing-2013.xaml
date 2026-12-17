@@ -1,0 +1,26 @@
+<!-- SYNTHETIC SAMPLE: simplified SharePoint Designer 2013 workflow, hand-written for the analyzer. -->
+<Activity x:Class="Microsoft.SharePoint.Workflow.Expense"
+    xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+    xmlns:p="http://schemas.microsoft.com/workflow/2012/07/xaml/activities"
+    xmlns:p1="clr-namespace:Microsoft.SharePoint.WorkflowServices.Activities;assembly=Microsoft.SharePoint.WorkflowServicesBase"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Flowchart>
+    <FlowStep>
+      <Sequence DisplayName="Stage: Submitted">
+        <p1:WriteToHistory Message="Expense submitted"/>
+        <p1:LookupSPListItem ListId="{CostCenters}"/>
+        <If Condition="[amount &gt; 1000]">
+          <If.Then>
+            <Sequence>
+              <p1:SingleTask AssignedTo="Finance Approvers" TaskTitle="Review expense"/>
+            </Sequence>
+          </If.Then>
+        </If>
+        <p:HttpSend Method="POST" Url="https://erp.contoso.local/api/expenses"/>
+        <p1:UpdateListItem ListId="{Expenses}"/>
+        <p1:Email Subject="Your expense was processed"/>
+        <p1:RunTimeTransform/>
+      </Sequence>
+    </FlowStep>
+  </Flowchart>
+</Activity>

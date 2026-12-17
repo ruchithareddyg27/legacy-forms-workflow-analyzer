@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC SAMPLE: hand-written to exercise the analyzer. Not exported from a real organization. -->
+<xsf:xDocumentClass name="urn:schemas-microsoft-com:office:infopath:PurchaseRequest:-myXSD-2011-01-20T08-30-00"
+    solutionFormatVersion="2.0.0.0" productVersion="14.0.0"
+    xmlns:xsf="http://schemas.microsoft.com/office/infopath/2003/solutionDefinition"
+    xmlns:my="http://schemas.microsoft.com/office/infopath/2003/myXSD/2011-01-20T08:30:00">
+  <xsf:views default="Request">
+    <xsf:view name="Request" caption="Request"><xsf:mainpane transform="view1.xsl"/></xsf:view>
+    <xsf:view name="Print" caption="Print" printView="yes"><xsf:mainpane transform="view1.xsl"/></xsf:view>
+  </xsf:views>
+  <xsf:roles initiator="Requester">
+    <xsf:role name="Requester"/>
+    <xsf:role name="Approver"/>
+  </xsf:roles>
+  <xsf:documentSignatures signatureLocation="my:myFields/my:signatures"/>
+  <xsf:dataObjects>
+    <xsf:dataObject name="Vendors" schema="Vendors.xsd" initOnLoad="yes">
+      <xsf:query>
+        <xsf:adoAdapter connectionString="Provider=SQLOLEDB.1;Data Source=SQLPROD01;Initial Catalog=Procurement;User ID=ipuser;Password=Summer2011!" commandText="select VendorId, VendorName from dbo.Vendors where Active = 1" queryAllowed="yes" submitAllowed="no"/>
+      </xsf:query>
+    </xsf:dataObject>
+  </xsf:dataObjects>
+  <xsf:customValidation>
+    <xsf:errorCondition match="/my:myFields/my:vendor" expressionContext="." expression=". = &quot;&quot;">
+      <xsf:errorMessage type="modeless" shortMessage="Choose a vendor."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:requesterEmail" expressionContext="." expression="not(contains(., &quot;@&quot;))">
+      <xsf:errorMessage type="modeless" shortMessage="Enter a valid email."/>
+    </xsf:errorCondition>
+    <xsf:errorCondition match="/my:myFields/my:quoteFile" expressionContext="." expression="my:total &gt;= 10000 and . = &quot;&quot;">
+      <xsf:errorMessage type="modeless" shortMessage="Attach a quote for purchases of $10,000 or more."/>
+    </xsf:errorCondition>
+  </xsf:customValidation>
+  <xsf:dataAdapters>
+    <xsf:emailAdapter name="Email Submit">
+      <xsf:to value="procurement@contoso.com" valueType="literal"/>
+      <xsf:subject value="concat(&quot;Purchase request: &quot;, my:vendor)" valueType="expression"/>
+    </xsf:emailAdapter>
+  </xsf:dataAdapters>
+</xsf:xDocumentClass>
